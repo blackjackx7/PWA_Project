@@ -9,11 +9,12 @@
 | `stock/` | 台灣股票監控工具 | `../bj-tools/台灣股票.html` |
 | `fx/` | 台銀匯率換算（牌告匯率、現金／即期、交叉匯率） | `../bj-tools/台銀匯率即時更新.html` |
 | `route/` | 路線規劃（依直線距離排最短順序、標示完成） | 不在本 repo，規則同上 |
+| `gta6/` | GTA 6 攻略速查（打勾記錄是否已取得） | `../bj-tools/gta6/`（`index.html`＋`data.js`），`localStorage` key 前綴 `gta6_` |
 | `elements/` | 繁體中文版元素週期表（PWA，圖片看過才快取） | 上游 [SeanWong17/Future-Style-Periodic-Table](https://github.com/SeanWong17/Future-Style-Periodic-Table)（MIT）的繁體中文 fork，Vite 專案，原始碼不在本 repo，不走 `sync.js` |
 
 ## 最重要的規則
 
-- **每個應用的來源只有一份，不在本 repo**：功能一律改來源檔；子資料夾裡的 `index.html`、`tailwind.css`、`tailwind.config.js` 都是 `scripts/sync.js` 產生的，**不要手改**，下次同步會被蓋掉。
+- **每個應用的來源只有一份，不在本 repo**：功能一律改來源檔；子資料夾裡的 `index.html`、`tailwind.css`、`tailwind.config.js`（以及 `APPS` 的 `extra` 檔案，如 `gta6/data.js`）都是 `scripts/sync.js` 產生的，**不要手改**，下次同步會被蓋掉。
 - 更新流程：改完來源 → `npm run sync:stock` → commit 並 push 到 `main`，Pages 自動更新。手機要開第二次才會看到新版（service worker 先回快取、背景更新）。
 - `sync.js` 找不到預期的來源結構（Tailwind CDN、`tailwind.config`、字型 CDN 連結）會直接報錯，代表來源 HTML 結構改了，要同步調整 `sync.js`，不要硬跳過。
 - **公開 repo，不能放機密**：commit 前確認沒有帳密、token、個人資料、匯出的設定檔。commit 作者信箱用 GitHub noreply（`<id>+blackjackx7@users.noreply.github.com`，以 `git -c user.email=...` 帶入，不改 git 設定），避免公開真實信箱。

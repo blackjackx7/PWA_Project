@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>GTA 6 攻略速查</title>
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0f111a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="GTA6 攻略">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+<style>
+  :root {
+    --bg: #0f111a; --card: #181b28; --border: #2a2f45; --text: #e6e9f0; --muted: #9aa3b8;
+    --pink: #ff4d94; --cyan: #00e5ff; --gold: #ffd166; --green: #06d6a0;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.6;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  .wrap { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.35rem; color: var(--pink); }
+  .sub { color: var(--muted); font-size: .85rem; margin-bottom: 12px; }
+  .bar { position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  input[type=search] {
+    width: 100%; padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--card); color: var(--text); font-size: 16px;
+  }
+  .tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 8px; padding-bottom: 2px; }
+  button, .btn {
+    padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border); background: var(--card);
+    color: var(--muted); font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  button[aria-pressed=true] { color: #fff; border-color: var(--cyan); background: #1d3346; }
+  .progress { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 6px 0 12px; font-size: .9rem; }
+  .track { flex: 1; min-width: 120px; height: 8px; background: var(--card); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--green); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 12px; align-items: start; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 13px 15px; }
+  .card.got { border-color: var(--green); opacity: .62; }
+  .head { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; }
+  h2 { font-size: 1.02rem; color: var(--gold); }
+  .en { color: var(--muted); font-size: .8rem; }
+  .filters { display: flex; gap: 6px; }
+  .actions { display: flex; flex-direction: column; gap: 6px; }
+  .check[aria-pressed=true] { color: #06251c; background: var(--green); border-color: var(--green); }
+  .star[aria-pressed=true] { color: var(--gold); border-color: var(--gold); background: #33291a; }
+  .badges { margin: 6px 0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .badge { font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--cyan); }
+  .badge.limit { color: var(--pink); border-color: var(--pink); }
+  .badge.multi { color: var(--green); }
+  .badge.single, .badge.draft { color: var(--muted); }
+  .badge.none { color: #111; background: var(--gold); border-color: var(--gold); }
+  .code { font-family: Consolas, monospace; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+  ul { padding-left: 18px; font-size: .92rem; }
+  li { margin-bottom: 4px; }
+  .refs { margin-top: 6px; font-size: .8rem; }
+  .refs a { color: var(--cyan); margin-right: 10px; }
+  .empty { color: var(--muted); text-align: center; padding: 32px 0; }
+  footer { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .82rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GTA 6 攻略速查</h1>
+  <p class="sub">資料更新：<span id="updated"></span>。遊戲更新後位置可能變動。</p>
+
+  <div class="bar">
+    <input type="search" id="search" placeholder="搜尋：卡拉卡拉、黃金、0072、露西亞…" aria-label="搜尋">
+    <div class="tabs" id="tabs"></div>
+  </div>
+
+  <div class="progress" id="progress">
+    <span id="progressText"></span>
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <div class="filters">
+      <button id="onlyStar" aria-pressed="false">只看優先</button>
+      <button id="hideGot" aria-pressed="false">只看未取得</button>
+    </div>
+  </div>
+
+  <div class="grid" id="list"></div>
+  <p class="empty" id="empty" hidden>沒有符合的項目。</p>
+
+  <footer>
+    <button id="exportBtn">匯出紀錄</button>
+    <label class="btn">匯入紀錄<input type="file" id="importFile" accept=".json,application/json" hidden></label>
+    <span>「已取得」與「優先」只存在這台裝置的瀏覽器，換手機前請先匯出。</span>
+  </footer>
+</div>
+
+<script src="data.js"></script>
+<script>
+  // localStorage 依網域共用，key 要帶本應用前綴
+  const KEY = 'gta6_guide_got';
+  const STAR_KEY = 'gta6_guide_star';
+  const TABS = [
+    ['all', '全部', () => true],
+    ['weapon', '武器', i => i.cat === 'weapon'],
+    ['vehicle', '載具', i => i.cat === 'vehicle'],
+    ['code', '密碼據點', i => i.cat === 'spot' || !!i.code],
+    ['limit', '限時', i => !!i.deadline],
+    ['side', '支線', i => i.cat === 'side'],
+    ['tips', '技巧', () => false]
+  ];
+  const SOURCE = { multi: '多來源一致', single: '單一來源', draft: '初版未查證', none: '查無佐證' };
+  const data = window.GTA6_DATA;
+  const $ = id => document.getElementById(id);
+
+  let got = new Set(load(KEY, []));
+  // 只記使用者點過的項目（id → true/false），沒點過的沿用 data.js 的預設
+  let stars = load(STAR_KEY, {});
+  let tab = 'all';
+  let hideGot = false;
+  let onlyStar = false;
+
+  function load(key, fallback) {
+    try { return JSON.parse(localStorage.getItem(key)) || fallback; } catch { return fallback; }
+  }
+  function save() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify([...got]));
+      localStorage.setItem(STAR_KEY, JSON.stringify(stars));
+    }
+    catch { alert('無法儲存紀錄（可能是無痕模式或瀏覽器封鎖了網站資料）'); }
+  }
+  // 限時項目預設就是優先
+  const isStar = i => stars[i.id] ?? !!(i.star || i.deadline);
+  const isTodoStar = i => isStar(i) && !got.has(i.id);
+
+  function el(tag, props = {}, ...children) {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children.filter(Boolean));
+    return node;
+  }
+  const badge = (text, cls = '') => el('span', { className: 'badge ' + cls, textContent: text });
+  const bullets = lines => el('ul', {}, ...lines.map(t => el('li', { textContent: t })));
+  const textOf = i => [i.name, i.en, i.code, i.deadline, i.title, ...(i.how || i.list || [])].join(' ').toLowerCase();
+
+  function itemCard(i) {
+    const done = got.has(i.id);
+    const check = el('button', { className: 'check', textContent: done ? '✓ 已取得' : '未取得' });
+    check.setAttribute('aria-pressed', done);
+    check.onclick = () => { done ? got.delete(i.id) : got.add(i.id); save(); render(); };
+    const starred = isStar(i);
+    const star = el('button', { className: 'star', textContent: starred ? '★ 優先' : '☆ 優先' });
+    star.setAttribute('aria-pressed', starred);
+    star.onclick = () => { stars[i.id] = !starred; save(); render(); };
+
+    return el('article', { className: 'card' + (done ? ' got' : '') },
+      el('div', { className: 'head' },
+        el('div', {}, el('h2', { textContent: i.name }), i.en && el('div', { className: 'en', textContent: i.en })),
+        el('div', { className: 'actions' }, check, star)),
+      el('div', { className: 'badges' },
+        i.chapter && badge(`第 ${i.chapter} 章`),
+        i.deadline && badge('限時：' + i.deadline, 'limit'),
+        badge(SOURCE[i.source], i.source)),
+      i.code && el('div', { className: 'code', textContent: i.code }),
+      bullets(i.how),
+      i.refs && el('div', { className: 'refs' }, ...i.refs.map(u =>
+        el('a', { href: u, target: '_blank', rel: 'noopener noreferrer', textContent: new URL(u).hostname.replace('www.', '') })))
+    );
+  }
+
+  function render() {
+    const query = $('search').value.trim().toLowerCase();
+    const inTab = data.items.filter(TABS.find(t => t[0] === tab)[2]);
+    const shown = inTab
+      .filter(i => textOf(i).includes(query) && !(hideGot && got.has(i.id)) && !(onlyStar && !isTodoStar(i)))
+      .sort((a, b) => isTodoStar(b) - isTodoStar(a)); // 優先且未取得的排前面，其餘維持原順序
+    // 「全部」與「技巧」分頁才顯示參考資訊
+    const tips = (tab === 'tips' || (tab === 'all' && !onlyStar)) ? data.tips.filter(t => textOf(t).includes(query)) : [];
+
+    $('list').replaceChildren(
+      ...shown.map(itemCard),
+      ...tips.map(t => el('article', { className: 'card' }, el('h2', { textContent: t.title }), bullets(t.list)))
+    );
+    $('empty').hidden = shown.length + tips.length > 0;
+
+    const done = inTab.filter(i => got.has(i.id)).length;
+    $('progress').hidden = tab === 'tips';
+    $('progressText').textContent = `已取得 ${done} / ${inTab.length}`;
+    $('fill').style.width = inTab.length ? `${done / inTab.length * 100}%` : '0';
+  }
+
+  $('tabs').append(...TABS.map(([key, label]) => {
+    const b = el('button', { textContent: label });
+    b.setAttribute('aria-pressed', key === tab);
+    b.onclick = () => {
+      tab = key;
+      [...$('tabs').children].forEach(c => c.setAttribute('aria-pressed', c === b));
+      render();
+    };
+    return b;
+  }));
+
+  $('search').oninput = render;
+  $('onlyStar').onclick = e => {
+    onlyStar = !onlyStar;
+    e.target.setAttribute('aria-pressed', onlyStar);
+    render();
+  };
+  $('hideGot').onclick = e => {
+    hideGot = !hideGot;
+    e.target.setAttribute('aria-pressed', hideGot);
+    render();
+  };
+
+  $('exportBtn').onclick = () => {
+    const blob = new Blob([JSON.stringify({ got: [...got], star: stars }, null, 2)], { type: 'application/json' });
+    const a = el('a', { href: URL.createObjectURL(blob), download: 'gta6-紀錄.json' });
+    a.click();
+    URL.revokeObjectURL(a.href);
+  };
+  $('importFile').onchange = async e => {
+    const file = e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const record = JSON.parse(await file.text());
+      if (!Array.isArray(record.got)) throw new Error();
+      got = new Set(record.got);
+      if (record.star) stars = record.star;
+      save();
+      render();
+    } catch { alert('這不是本工具匯出的紀錄檔'); }
+  };
+
+  $('updated').textContent = data.updated;
+  navigator.storage?.persist?.();
+  render();
+</script>
+  <script src="pwa-init.js"></script>
+</body>
+</html>

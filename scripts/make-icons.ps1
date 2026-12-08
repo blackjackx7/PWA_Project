@@ -9,7 +9,10 @@ function New-Icon([int]$size, [bool]$maskable, [bool]$rounded, [string]$name) {
   $g = [System.Drawing.Graphics]::FromImage($bmp)
   $g.SmoothingMode = 'AntiAlias'
   $rect = New-Object System.Drawing.Rectangle 0, 0, $size, $size
-  if ($App -eq 'fx') {
+  if ($App -eq 'gta6') {
+    $c1 = [System.Drawing.Color]::FromArgb(255, 77, 148)
+    $c2 = [System.Drawing.Color]::FromArgb(120, 60, 200)
+  } elseif ($App -eq 'fx') {
     $c1 = [System.Drawing.Color]::FromArgb(2, 132, 199)
     $c2 = [System.Drawing.Color]::FromArgb(20, 184, 166)
   } elseif ($App -eq 'route') {
@@ -36,7 +39,14 @@ function New-Icon([int]$size, [bool]$maskable, [bool]$rounded, [string]$name) {
   $pad = if ($maskable) { 0.28 } else { 0.2 }
   $x0 = $size * $pad; $w = $size * (1 - 2*$pad)
   $y0 = $size * $pad; $h = $size * (1 - 2*$pad)
-  if ($App -eq 'fx') {
+  if ($App -eq 'gta6') {
+    # gta6 icon: check mark (collected)
+    $pts = @(
+      (New-Object System.Drawing.PointF ($x0), ($y0 + $h*0.52)),
+      (New-Object System.Drawing.PointF ($x0 + $w*0.36), ($y0 + $h*0.86)),
+      (New-Object System.Drawing.PointF ($x0 + $w), ($y0 + $h*0.18))
+    )
+  } elseif ($App -eq 'fx') {
     # fx icon: two opposite arrows (exchange)
     $pts = @()
   } elseif ($App -eq 'route') {

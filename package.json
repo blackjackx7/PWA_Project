@@ -3,6 +3,8 @@
   "version": "1.0.0",
   "description": "個人 PWA 集中放置處（GitHub Pages）",
   "scripts": {
+    "sync:gta6": "node scripts/sync.js gta6",
+    "icons:gta6": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make-icons.ps1 -App gta6",
     "sync:stock": "node scripts/sync.js stock",
     "sync:route": "node scripts/sync.js route",
     "sync:fx": "node scripts/sync.js fx",
