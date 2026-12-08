@@ -59,6 +59,9 @@
   .badge { font-size: .75rem; font-weight: 600; padding: 1px 8px; border-radius: 6px; border: 1px solid var(--border); color: var(--cyan); }
   .badge.limit { color: var(--pink); border-color: var(--pink); }
   .badge.multi { color: var(--green); }
+  .badge.keep-auto { color: #06251c; background: var(--green); border-color: var(--green); }
+  .badge.keep-save { color: var(--gold); border-color: var(--gold); }
+  .badge.keep-unknown { color: var(--muted); border-style: dashed; }
   .badge.single, .badge.draft { color: var(--muted); }
   .badge.none { color: #111; background: var(--gold); border-color: var(--gold); }
   .code { font-family: Consolas, monospace; font-weight: 700; color: var(--green); margin-bottom: 6px; }
@@ -132,12 +135,14 @@
     ['map', '地圖', onMap],
     ['weapon', '武器', i => i.cat === 'weapon'],
     ['vehicle', '載具', i => i.cat === 'vehicle'],
+    ['outfit', '服裝', i => i.cat === 'outfit' || !!i.keep],
     ['code', '密碼據點', i => i.cat === 'spot' || !!i.code],
     ['limit', '限時', i => !!i.deadline],
     ['side', '支線', i => i.cat === 'side'],
     ['tips', '技巧', () => false]
   ];
   const SOURCE = { multi: '多來源一致', single: '單一來源', draft: '初版未查證', none: '查無佐證' };
+  const KEEP = { auto: '衣櫃保留', save: '要手動儲存', unknown: '能否保留不明' };
   const data = window.GTA6_DATA;
   const $ = id => document.getElementById(id);
 
@@ -173,7 +178,7 @@
   }
   const badge = (text, cls = '') => el('span', { className: 'badge ' + cls, textContent: text });
   const bullets = lines => el('ul', {}, ...lines.map(t => el('li', { textContent: t })));
-  const textOf = i => [i.name, i.en, i.code, i.deadline, i.title, ...(i.how || i.list || [])].join(' ').toLowerCase();
+  const textOf = i => [i.name, i.en, i.code, i.deadline, i.title, KEEP[i.keep], ...(i.how || i.list || [])].join(' ').toLowerCase();
 
   function itemCard(i) {
     const done = got.has(i.id);
@@ -192,6 +197,7 @@
       el('div', { className: 'badges' },
         i.chapter && badge(`第 ${i.chapter} 章`),
         i.deadline && badge('限時：' + i.deadline, 'limit'),
+        i.keep && badge(KEEP[i.keep], 'keep-' + i.keep),
         badge(SOURCE[i.source], i.source)),
       i.code && el('div', { className: 'code', textContent: i.code }),
       bullets(i.how),

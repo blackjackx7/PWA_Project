@@ -1,5 +1,5 @@
 // BUILD 由 scripts/sync.js 在每次同步時改寫，內容有變就會換新快取，舊快取在 activate 時清掉
-const BUILD = 'd831c9ad95';
+const BUILD = 'b9e340487b';
 const CACHE = `gta6-guide-${BUILD}`;
 
 const PRECACHE = [

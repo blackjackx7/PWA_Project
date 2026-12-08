@@ -2,7 +2,8 @@
 //
 // items 欄位：
 //   id       固定代號，「已取得」紀錄靠它對應，建立後不要改、不要重複使用
-//   cat      weapon 武器｜vehicle 載具｜spot 密碼據點｜task 限時事項｜side 支線事件
+//   cat      weapon 武器｜vehicle 載具｜outfit 服裝｜spot 密碼據點｜task 限時事項｜side 支線事件
+//   keep     服裝能否保留：auto 自動進衣櫃｜save 要手動儲存｜unknown 不明（有填就會出現在「服裝」分頁）
 //   name     名稱；en 英文名（可省略）
 //   chapter  第幾章可做（可省略）
 //   deadline 錯過就拿不到的期限（有填就會出現在「限時」分頁）
@@ -305,6 +306,80 @@ window.GTA6_DATA = {
       source: 'draft'
     },
 
+    // ───────── 服裝（唐尼墨鏡、太陽眼鏡、安迪外套、船長帽在限時與支線區，用 keep 歸到服裝分頁） ─────────
+    {
+      id: 'outfit-dockworker', cat: 'outfit', keep: 'unknown', name: '露西亞碼頭工人裝',
+      how: [
+        '查過中英文攻略，找不到這套服裝的任務名稱與保留方式',
+        '最接近的記載：〈一日解放〉下班後穿的反光工作背心（只有一個網站提到，能否保留未說明）'
+      ],
+      source: 'none',
+      refs: ['https://framesgames.com/gta-6-lucia-outfits/']
+    },
+    {
+      id: 'outfit-day-release-dress', cat: 'outfit', keep: 'auto', name: '露西亞遊艇派對洋裝（三選一）', en: 'Day Release dress', chapter: 1,
+      how: [
+        '主線〈一日解放〉遊艇派對前，跟 Kat 到臥室衣櫃',
+        '棕、黑、金三款選一，任務完成後留在衣櫃；不影響劇情'
+      ],
+      source: 'multi',
+      refs: ['https://framesgames.com/gta-6-lucia-outfits/', 'https://www.keengamer.com/articles/guides/gta-6-best-outfits-for-lucia-and-jason-and-where-to-get-them/']
+    },
+    {
+      id: 'outfit-rusty-anchor', cat: 'outfit', keep: 'unknown', name: '傑森的 Rusty Anchor T 恤與帽子', en: 'Rusty Anchor shirt & cap', chapter: 1,
+      deadline: '開始任務「Swamped」前',
+      how: [
+        '〈一日解放〉後 Cal 傳訊約喝酒，完成「Ring the Bell!」',
+        '當晚最後要送 Cal 回家，之後可在 The Rusty Anchor 酒吧取得（有攻略說要花錢買）'
+      ],
+      source: 'multi',
+      refs: ['https://www.theclick.gg/gta-6-missable-clothing-items/', 'https://gamerant.com/all-missable-content-chapter-1-gta-6/']
+    },
+    {
+      id: 'outfit-tourist-wig', cat: 'outfit', keep: 'unknown', name: '露西亞白金短假髮偽裝', en: 'Tourist Trap disguise', chapter: 1,
+      how: ['主線〈遊客陷阱〉中穿的偽裝：白金鮑伯假髮、白背心、深色長褲'],
+      source: 'single',
+      refs: ['https://framesgames.com/gta-6-lucia-outfits/']
+    },
+    {
+      id: 'outfit-mallrats-gloves', cat: 'outfit', keep: 'save', name: '黑色手套（任務中存套裝）', en: 'Mall Rats gloves', chapter: 3,
+      how: [
+        'Billy 支線第三個任務「Mall Rats」',
+        '跟著 Billy 約 8 秒、他問你要去哪時，進街上的服飾店把目前穿著存成套裝',
+        '存完不要放棄或重來任務，穿著打完',
+        '這是玩家發現的漏洞，更新 930.087.001 後是否仍有效未確認'
+      ],
+      source: 'single',
+      refs: ['https://gtafits.com/guides/gta-6-glove-glitch']
+    },
+    {
+      id: 'outfit-heist-disguise', cat: 'outfit', keep: 'unknown', name: '露西亞任務限定偽裝服',
+      how: [
+        '服裝資料庫列為任務限定：販毒集團搶劫裝（Cartel Heist）、BDC 防護衣、Mall Rats 連身服',
+        '只查得到名稱，沒有取得步驟與保留方式'
+      ],
+      source: 'single',
+      refs: ['https://gtafits.com/items/lucia/mission-exclusives']
+    },
+    {
+      id: 'outfit-vercetti-shirt', cat: 'outfit', keep: 'unknown', name: '夏威夷衫彩蛋（致敬 Tommy）', en: 'Hawaiian Shirt (Teal Palms)',
+      how: [
+        '從 Key Lento 的 Badger R&D Tower 開始復古彩蛋',
+        '依序啟動 12 座 LPL 變電站，再進哈姆雷特 T.H. Power Station 的傳送門'
+      ],
+      source: 'single',
+      refs: ['https://www.keengamer.com/articles/guides/gta-6-best-outfits-for-lucia-and-jason-and-where-to-get-them/']
+    },
+    {
+      id: 'outfit-edition-bonus', cat: 'outfit', keep: 'auto', name: '版本／預購特典服裝（有買才有）',
+      how: [
+        'Vintage Vice City Pack：第 3 章完成「Welcome to Vice City」後，到 Ocean Beach 的 Ocean View Hotel 取 \'55 Stanier，衣櫃就會出現',
+        'Ultimate Edition 丹寧套裝：第 4 章開始時自動進衣櫃'
+      ],
+      source: 'multi',
+      refs: ['https://howtovideogame.com/gta-6-lucia-outfits/', 'https://framesgames.com/gta-6-lucia-outfits/']
+    },
+
     // ───────── 密碼與據點 ─────────
     {
       id: 'spot-gutterball', cat: 'spot', name: '霸道保齡球館保險箱', en: 'Gutterball Lanes', code: '1205',
@@ -357,16 +432,18 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'task-donnie-glasses', cat: 'task', name: '唐尼的金屬框墨鏡', chapter: 1, deadline: '處理唐尼的車之前',
-      how: ['唐尼拖車內白色層架，拿取後戴上，會保留到第 2 章衣櫃'],
-      source: 'draft'
+      id: 'task-donnie-glasses', cat: 'task', keep: 'auto', name: '唐尼的金屬框墨鏡', chapter: 1, deadline: '處理唐尼的車之前',
+      how: ['唐尼拖車內白色層架（另有攻略說在洗手台旁），拿取後戴上，會保留到第 2 章衣櫃'],
+      source: 'multi',
+      refs: ['https://www.theclick.gg/gta-6-missable-clothing-items/', 'https://gamerant.com/all-missable-content-chapter-1-gta-6/']
     },
     {
       id: 'task-savings', cat: 'task', name: '存滿 $5,000 家庭儲蓄', chapter: 1, deadline: '開始主線〈遊客陷阱〉前',
       how: [
         '第 2 章身上現金、床下藏匿處、支票帳戶全部歸零',
         '先把現金存進紅色 ATM，再轉到灰卡「家庭儲蓄」存滿 $5,000',
-        '多的錢拿去買槍改槍（會留在武器櫃），不要買衣服或改傑森皮卡'
+        '多的錢拿去買槍改槍（會留在武器櫃），不要改傑森皮卡',
+        '衣服：早期有玩家回報過章後消失，有攻略指更新 930.087.001 已修正；保險起見別在第 1 章花大錢買'
       ],
       source: 'draft'
     },
@@ -387,14 +464,24 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'task-lucia-sunglasses', cat: 'task', name: '露西亞的太陽眼鏡', chapter: 1, deadline: '主線〈一日解放〉下樓前',
-      how: ['上遊艇後先別下樓，沿中層甲板往船頭樓梯旁，與欄杆邊情侶對話'],
-      source: 'draft'
+      id: 'task-lucia-sunglasses', cat: 'task', keep: 'unknown', name: '露西亞的太陽眼鏡', chapter: 1, deadline: '主線〈一日解放〉下樓前',
+      how: [
+        '上遊艇後先別下樓，沿中層甲板往船頭樓梯旁，與欄杆邊情侶對話',
+        '有攻略指出任務結束後不會自動出現在衣櫃，請自行確認'
+      ],
+      source: 'multi',
+      refs: ['https://www.theclick.gg/gta-6-missable-clothing-items/', 'https://gamerant.com/all-missable-content-chapter-1-gta-6/']
     },
     {
-      id: 'task-andi-jacket', cat: 'task', name: '安迪的外套', chapter: 1, deadline: '第 1 章結尾逃亡當下',
-      how: ['不要自己跑或偷車，打電話請安迪接應', '躲探照燈上木紋旅行車後座，臨檢時躲毯子下，零曝光抵達醫院'],
-      source: 'draft'
+      id: 'task-andi-jacket', cat: 'task', keep: 'save', name: '安迪的外套', en: "Don't Trip! jacket", chapter: 1, deadline: '第 1 章結尾逃亡當下',
+      how: [
+        '不要自己跑或偷車，打電話請安迪接應',
+        '躲探照燈上木紋旅行車後座，臨檢時躲毯子下，零曝光抵達醫院',
+        '保留方法：穿著外套時到服飾店更衣室存成套裝',
+        '存檔時機說法不一：第 2 章初，或「Girls\' Trip」後、回 Starlet Motel 前；建議越早存越好，並留一個手動存檔'
+      ],
+      source: 'multi',
+      refs: ['https://gamesfuze.com/guides/gta-6-how-to-get-and-permanently-keep-lucias-dont-trip-jacket-2/', 'https://www.theclick.gg/gta-6-missable-clothing-items/']
     },
 
     // ───────── 支線與隨機事件 ─────────
@@ -416,7 +503,7 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'side-captain', cat: 'side', name: '醉酒老船長：魚槍與船長帽', chapter: 1,
+      id: 'side-captain', cat: 'side', keep: 'save', name:'醉酒老船長：魚槍與船長帽', chapter: 1,
       how: [
         '在服飾店旁鯨魚雕像幫人拍照後觸發',
         '到梅杜莎酒吧附近，拒絕全額改給 $5，尾隨到河邊撿魚槍（要存車庫）',
@@ -465,6 +552,14 @@ window.GTA6_DATA = {
         '異常訊號用手機訊號掃描器 App；埋藏金屬用金屬探測器（L1 切換）',
         '常見位置：木棧道下方、礁石縫、廢棄漁船、灌木後小石堆',
         '訊號最強處短按 L3 + R3 可讓道具浮現輪廓'
+      ]
+    },
+    {
+      title: '服裝保存',
+      list: [
+        '任務服裝多半在任務結束後換回原本穿著，不代表永久解鎖',
+        '可在衣櫃或服飾店更衣室把造型存成套裝（上限 10 或 15 組，說法不一）',
+        '個人載具後車廂可放 5 套備用服裝'
       ]
     },
     {
