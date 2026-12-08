@@ -20,7 +20,9 @@ const APPS = {
     tailwind: false,
     title: 'GTA6 攻略',
     theme: '#0f111a',
-    cdn: [],
+    cdn: [
+      ['Leaflet CDN', /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/leaflet\/[\d.]+\/leaflet\.min\.js/, 'vendor/leaflet.min.js']
+    ],
     extra: ['data.js']
   },
   stock: {

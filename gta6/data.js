@@ -11,13 +11,14 @@
 //   how      取得方式，一行一個步驟或重點
 //   source   multi 多個網站一致｜single 只找到一個網站｜draft 初版內容、未查證｜none 查過但找不到佐證
 //   refs     參考網址
+//   map      地圖位置 { x, y, r, at }：遊戲座標（公尺）；有 r 是區域圈、沒有是圖釘；at 是位置說明
 window.GTA6_DATA = {
   updated: '2026-12-08',
 
   items: [
     // ───────── 黃金武器 ─────────
     {
-      id: 'gold-marabunta-kz59', cat: 'weapon', star: true,name: '黃金 AK（Marabunta Grande）', en: 'Marabunta Grande KZ-59',
+      id: 'gold-marabunta-kz59', map: { x: -2669, y: -3246, r: 360, at: '哈姆雷特一帶' }, cat: 'weapon', star: true, name: '黃金 AK（Marabunta Grande）', en: 'Marabunta Grande KZ-59',
       how: [
         '地點：哈姆雷特（Hamlet）的 Nova Auto 廢車場',
         '從正門或左側圍籬進入，走到廠區中央幫派聚集處，打開的武器箱內',
@@ -27,7 +28,7 @@ window.GTA6_DATA = {
       refs: ['https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/', 'https://www.gamersky.com/handbook/202611/2250217.shtml']
     },
     {
-      id: 'gold-polilla-vfg1', cat: 'weapon', name: '黑金步槍（含金色消音器）', en: 'La Polilla Negra VF-G1',
+      id: 'gold-polilla-vfg1', map: { x: -4989, y: -3285, r: 340, at: 'Watson Bay 一帶' }, cat: 'weapon', name: '黑金步槍（含金色消音器）', en: 'La Polilla Negra VF-G1',
       how: [
         '地點：Mariana 郡 Watson Bay 的 Palmer Fishing House',
         '從建築群左側，用蓋在圍籬上的藍色毯子翻進去',
@@ -38,7 +39,7 @@ window.GTA6_DATA = {
       refs: ['https://insider-gaming.com/golden-weapon-locations-gta-6/', 'https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/']
     },
     {
-      id: 'gold-polilla-kz59', cat: 'weapon', name: '黑蛾幫黃金 KZ-59', en: 'La Polilla Negra KZ-59',
+      id: 'gold-polilla-kz59', map: { x: -4989, y: -3285, r: 340, at: 'Watson Bay 一帶' }, cat: 'weapon', name: '黑蛾幫黃金 KZ-59', en: 'La Polilla Negra KZ-59',
       how: [
         '地點：Watson Bay 西側的 Palmer Fishing Warehouse',
         '從西北方（橋的東邊）接近，繞過碼頭',
@@ -49,7 +50,7 @@ window.GTA6_DATA = {
       refs: ['https://insider-gaming.com/golden-weapon-locations-gta-6/', 'https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/']
     },
     {
-      id: 'gold-guardian-es18', cat: 'weapon', name: '守護者手槍（三連發）', en: 'The Guardian ES18',
+      id: 'gold-guardian-es18', map: { x: -1182, y: 102, r: 250, at: '小古巴一帶' }, cat: 'weapon', name: '守護者手槍（三連發）', en: 'The Guardian ES18',
       how: [
         '地點：Vice-Dale 郡 Saber Shipping Yard（小古巴一帶）',
         '大門左側爬上發電機箱，穿過鐵絲網缺口',
@@ -60,7 +61,7 @@ window.GTA6_DATA = {
       refs: ['https://insider-gaming.com/golden-weapon-locations-gta-6/', 'https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/']
     },
     {
-      id: 'gold-kingpin-heathen', cat: 'weapon', name: '金飾步槍', en: 'Kingpin Heathen',
+      id: 'gold-kingpin-heathen', map: { x: 537, y: 1222, r: 150, at: 'Vespucci Island' }, cat: 'weapon', name: '金飾步槍', en: 'Kingpin Heathen',
       how: [
         '地點：Vespucci Island 有守衛與監視器的豪宅',
         '翻正面圍籬，走左側螺旋梯',
@@ -70,7 +71,7 @@ window.GTA6_DATA = {
       refs: ['https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/']
     },
     {
-      id: 'gold-san4san-k17', cat: 'weapon', name: '藍金單發手槍', en: 'San4San K17',
+      id: 'gold-san4san-k17', map: { x: -344, y: 1798, r: 150, at: 'Stockyard 一帶' }, cat: 'weapon', name: '藍金單發手槍', en: 'San4San K17',
       how: [
         '地點：Stockyard 搶劫據點的主倉庫',
         '走到左後角，穿過錄音室到小儲藏室，黑色槍盒內'
@@ -79,7 +80,7 @@ window.GTA6_DATA = {
       refs: ['https://games.gg/grand-theft-auto-vi/guides/golden-weapon-locations-in-gta-6/']
     },
     {
-      id: 'gold-san4san-gorse425', cat: 'weapon', name: '玫瑰金散彈槍', en: 'San4San Gorse 425',
+      id: 'gold-san4san-gorse425', map: { x: -1247, y: 817, r: 240, at: 'Rockridge 一帶' }, cat: 'weapon', name: '玫瑰金散彈槍', en: 'San4San Gorse 425',
       how: [
         '地點：Rockridge 公寓',
         '從正門進入、清走廊，左側房間的廚房流理台槍盒',
@@ -147,7 +148,7 @@ window.GTA6_DATA = {
       refs: ['https://gta6collectiblesmap.com/articles/gta-6-unique-weapons-locations']
     },
     {
-      id: 'wpn-crab-smg', cat: 'weapon', star: true,name: '螃蟹屋衝鋒槍＋$10,000 藏貨袋', en: 'Crabshack VF5 SMG', chapter: 1,
+      id: 'wpn-crab-smg', map: { x: -4125, y: -3347, r: 800, at: '依 Pelican River 推估，誤差較大' }, cat: 'weapon', star: true, name: '螃蟹屋衝鋒槍＋$10,000 藏貨袋', en: 'Crabshack VF5 SMG', chapter: 1,
       code: '保險箱 0072 → 實驗室 0212',
       how: [
         '地點：鵜鶘谷（Pelican Valley）西南的螃蟹屋',
@@ -165,7 +166,7 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'wpn-swamp-shack', cat: 'weapon', name: '沼澤誘餌手槍＋殘酷獵人 SM-69 狙擊槍', en: "Swamp Bait / Cruel Huntsman's SM-69", chapter: 1,
+      id: 'wpn-swamp-shack', map: { x: -4125, y: -3347, r: 800, at: '依 Pelican River 推估，誤差較大' }, cat: 'weapon', name: '沼澤誘餌手槍＋殘酷獵人 SM-69 狙擊槍', en: "Swamp Bait / Cruel Huntsman's SM-69", chapter: 1,
       how: [
         '地點：螃蟹屋往右兩三個島的沼澤小屋（鵜鶘谷）',
         '屋內拿手槍與手機線索，屋外撿狙擊槍；門外有風扇船可開'
@@ -174,7 +175,7 @@ window.GTA6_DATA = {
       refs: ['https://gta6collectiblesmap.com/articles/gta-6-unique-weapons-locations']
     },
     {
-      id: 'wpn-fishking', cat: 'weapon', name: '魚王系列特殊武器（3 把）',
+      id: 'wpn-fishking', map: { x: -3477, y: -4497, at: '日出休旅車公園（三處之一）' }, cat: 'weapon', name: '魚王系列特殊武器（3 把）',
       how: [
         '沼澤周邊三處幫派據點各一把：左側釣魚小屋、中下方日出休旅車公園、右上方海牛汽車旅館',
         '備足彈藥與補血道具再挑戰'
@@ -182,7 +183,7 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'wpn-gil-kalinga', cat: 'weapon', name: '吉爾的卡林加 .50', en: "Gil's Kalinga .50", chapter: 3,
+      id: 'wpn-gil-kalinga', map: { x: -1026, y: -2676, at: '吉爾住處（待確認是否為工坊）' }, cat: 'weapon', name: '吉爾的卡林加 .50', en: "Gil's Kalinga .50", chapter: 3,
       how: [
         '主線籌備〈安全詞 Safe Word〉回吉爾工坊練開鎖時，打開旁邊備用保險箱',
         '建議裝消音器與雷射瞄準器'
@@ -191,7 +192,7 @@ window.GTA6_DATA = {
       refs: ['https://gta6collectiblesmap.com/articles/gta-6-unique-weapons-locations']
     },
     {
-      id: 'wpn-gutterball-850', cat: 'weapon', name: '保齡球館散彈槍', en: 'Gutterball Moreland 850', chapter: 2,
+      id: 'wpn-gutterball-850', map: { x: -6482, y: 3785, r: 740, at: '蓋爾霍恩港一帶' }, cat: 'weapon', name: '保齡球館散彈槍', en: 'Gutterball Moreland 850', chapter: 2,
       how: [
         '蓋爾霍恩港 Kingpin Bowling 的選擇性搶劫，搶劫中拿東北角撞球桌上的槍',
         '漏拿要等很久任務才會再出現'
@@ -208,7 +209,7 @@ window.GTA6_DATA = {
 
     // ───────── 卡拉卡拉／卡馬喬 ─────────
     {
-      id: 'car-caracara-smuggler', cat: 'vehicle', star: true,name: '走私客卡拉卡拉（橘色）', en: 'Smuggler Caracara',
+      id: 'car-caracara-smuggler', map: { x: -6482, y: 3785, r: 740, at: '蓋爾霍恩港一帶' }, cat: 'vehicle', star: true, name: '走私客卡拉卡拉（橘色）', en: 'Smuggler Caracara',
       how: [
         '地點：蓋爾霍恩港（Port Gellhorn）北端碼頭／Brooks Boatworks',
         '停在碼頭東側小屋旁，現場有武裝守衛',
@@ -219,7 +220,7 @@ window.GTA6_DATA = {
       refs: ['https://timesaver.gg/tools/gta-6/cars/free/smuggler-caracara', 'https://gta6gps.com/map/places/vapid-smuggler-caracara']
     },
     {
-      id: 'car-caracara-truth', cat: 'vehicle', name: '真理正義卡拉卡拉（星條旗塗裝）', en: 'Truth & Justice Caracara',
+      id: 'car-caracara-truth', map: { x: -6482, y: 3785, r: 740, at: '蓋爾霍恩港一帶' }, cat: 'vehicle', name: '真理正義卡拉卡拉（星條旗塗裝）', en: 'Truth & Justice Caracara',
       how: [
         '地點：蓋爾霍恩港 June Warehouse（US-9 與 Glenwood Ave 旁）',
         '繞到倉庫東側、變電設備旁的圍籬邊',
@@ -230,7 +231,7 @@ window.GTA6_DATA = {
       refs: ['https://timesaver.gg/tools/gta-6/cars/free/truth-and-justice-caracara']
     },
     {
-      id: 'car-caracara-jackals', cat: 'vehicle', name: '豺狼卡拉卡拉', en: 'Jackals Caracara', chapter: 3,
+      id: 'car-caracara-jackals', map: { x: -6409, y: -211, at: 'Capri Jackals 球場' }, cat: 'vehicle', name: '豺狼卡拉卡拉', en: 'Jackals Caracara', chapter: 3,
       how: [
         '地點：Capri 東南側的美式足球場',
         '需要鑰匙克隆器（第 3 章解鎖）'
@@ -239,10 +240,10 @@ window.GTA6_DATA = {
       refs: ['https://game8.co/games/GTA-6/archives/640379']
     },
     {
-      id: 'car-kamacho-gunrunner', cat: 'vehicle', name: '軍火走私販卡馬喬', en: 'Gunrunner Kamacho',
+      id: 'car-kamacho-gunrunner', map: { x: -2318, y: 563, r: 520, at: 'Balsero 一帶' }, cat: 'vehicle', name: '軍火走私販卡馬喬', en: 'Gunrunner Kamacho',
       code: '倉庫保險箱 9256',
       how: [
-        '地點：雷奧奈達物流倉庫（幫派搶劫據點）',
+        '地點：Balsero 的雷奧奈達物流倉庫（幫派搶劫據點）',
         '區域右下角爬梯上屋頂，用消音武器清下方敵人，從破掉的棚頂跳入',
         '左側走廊盡頭右邊房間有大保險箱，密碼寫在隔壁房間筆記本',
         '穿過筆記本房間旁的門到車庫，開車庫門駛出',
@@ -253,7 +254,7 @@ window.GTA6_DATA = {
       refs: ['https://www.gamersky.com/handbook/202612/2257463.shtml', 'https://gameta.gg/zh-hant/gta6/vehicles/gunrunner-kamacho/']
     },
     {
-      id: 'car-kamacho-blackmoth', cat: 'vehicle', name: '黑蛾卡馬喬', en: 'Black Moth Kamacho',
+      id: 'car-kamacho-blackmoth', map: { x: -4989, y: -3285, r: 340, at: 'Watson Bay 一帶' }, cat: 'vehicle', name: '黑蛾卡馬喬', en: 'Black Moth Kamacho',
       how: [
         '地點：Watson Bay 北側黑蛾幫（La Polilla Negra）藏身處，宅邸西側',
         '有傭兵看守；越野性能比走私販版高、耐撞度較低',
@@ -265,7 +266,7 @@ window.GTA6_DATA = {
 
     // ───────── 其他載具 ─────────
     {
-      id: 'car-gauntlet', cat: 'vehicle', star: true,name: '惡魔繩索鐵腕（防彈肌肉車）', en: 'Gauntlet Hellfire', chapter: 2,
+      id: 'car-gauntlet', map: { x: -2737, y: 4093, at: "Big Joe's 洗車場（車庫在後方）" }, cat: 'vehicle', star: true, name: '惡魔繩索鐵腕（防彈肌肉車）', en: 'Gauntlet Hellfire', chapter: 2,
       how: [
         '地點：安布羅西亞（Ambrosia）Acacia Street 的 Hog Stars 車庫（BigJoe 洗車場後方）',
         '車庫東側後方爬梯上屋頂，從開啟的天窗跳入',
@@ -275,7 +276,7 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'car-shelly', cat: 'vehicle', name: '雪莉的白色跑車', en: "Shelly's Banshee", chapter: 1,
+      id: 'car-shelly', map: { x: -2352, y: -5530, at: '傑森家（目標在附近）' }, cat: 'vehicle', name: '雪莉的白色跑車', en: "Shelly's Banshee", chapter: 1,
       deadline: '開始主線〈遊客陷阱〉前',
       how: [
         '完成鄰居雪莉兩項差事（中間隔 1 天）',
@@ -285,12 +286,12 @@ window.GTA6_DATA = {
       source: 'draft'
     },
     {
-      id: 'car-patriot', cat: 'vehicle', name: '猛獁愛國者 \'92（防彈越野）', en: "Mammoth Patriot '92", chapter: 2,
+      id: 'car-patriot', map: { x: -2669, y: -3600, r: 500, at: '哈姆雷特南方' }, cat: 'vehicle', name: '猛獁愛國者 \'92（防彈越野）', en: "Mammoth Patriot '92", chapter: 2,
       how: ['地點：Hamlet 正南方停放點', '用有絞盤的皮卡拉動幾吋即可解鎖車門；無追蹤器'],
       source: 'draft'
     },
     {
-      id: 'car-bluehouse', cat: 'vehicle', name: '深藍民宅獨特車', chapter: 1,
+      id: 'car-bluehouse', map: { x: -2352, y: -5530, at: '傑森家（目標在附近）' }, cat: 'vehicle', name: '深藍民宅獨特車', chapter: 1,
       how: [
         '住家斜對面地圖上深藍色的可進入民宅，從車庫進入',
         '屋內球衣房旁牆面有保險櫃（名貴手錶）',
