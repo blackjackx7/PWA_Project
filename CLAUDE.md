@@ -9,12 +9,11 @@
 | `stock/` | 台灣股票監控工具 | `../bj-tools/台灣股票.html` |
 | `fx/` | 台銀匯率換算（牌告匯率、現金／即期、交叉匯率） | `../bj-tools/台銀匯率即時更新.html` |
 | `route/` | 路線規劃（依直線距離排最短順序、標示完成） | 不在本 repo，規則同上 |
-| `gta6/` | GTA 6 攻略速查（打勾記錄是否已取得） | `../bj-tools/gta6/`（`index.html`＋`data.js`），`localStorage` key 前綴 `gta6_` |
 | `elements/` | 繁體中文版元素週期表（PWA，圖片看過才快取） | 上游 [SeanWong17/Future-Style-Periodic-Table](https://github.com/SeanWong17/Future-Style-Periodic-Table)（MIT）的繁體中文 fork，Vite 專案，原始碼不在本 repo，不走 `sync.js` |
 
 ## 最重要的規則
 
-- **每個應用的來源只有一份，不在本 repo**：功能一律改來源檔；子資料夾裡的 `index.html`、`tailwind.css`、`tailwind.config.js`（以及 `APPS` 的 `extra` 檔案，如 `gta6/data.js`）都是 `scripts/sync.js` 產生的，**不要手改**，下次同步會被蓋掉。
+- **每個應用的來源只有一份，不在本 repo**：功能一律改來源檔；子資料夾裡的 `index.html`、`tailwind.css`、`tailwind.config.js` 都是 `scripts/sync.js` 產生的，**不要手改**，下次同步會被蓋掉。
 - 更新流程：改完來源 → `npm run sync:stock` → commit 並 push 到 `main`，Pages 自動更新。手機要開第二次才會看到新版（service worker 先回快取、背景更新）。
 - `sync.js` 找不到預期的來源結構（Tailwind CDN、`tailwind.config`、字型 CDN 連結）會直接報錯，代表來源 HTML 結構改了，要同步調整 `sync.js`，不要硬跳過。
 - **公開 repo，不能放機密**：commit 前確認沒有帳密、token、個人資料、匯出的設定檔。commit 作者信箱用 GitHub noreply（`<id>+blackjackx7@users.noreply.github.com`，以 `git -c user.email=...` 帶入，不改 git 設定），避免公開真實信箱。
@@ -36,6 +35,6 @@
 - **`elements/` 是 build 產物，不是 sync 產生的**：來源是上游 SeanWong17/Future-Style-Periodic-Table 的繁體中文 fork（原始碼不在本 repo），更新流程是改來源 → 在來源專案 `npm run check` → 把 `dist/` 整個複製到 `elements/`（含 `img/`，約 7 MB；實物圖已用 sharp 縮到最長邊 800 px 並壓縮，原圖不在本 repo）→ commit。`npm run build` 結尾會跑 `scripts/generate-sw.mjs` 產生 `dist/sw.js`：安裝時只預先快取程式、樣式、圖示與 manifest（BUILD 依內容雜湊），`img/` 看過才存進獨立的 `elements-img-v1` 快取、最多 60 張、超過刪最舊的（圖片內容改了要換這個名稱）。manifest、圖示放在來源的 `public/`。`elements/LICENSE` 是上游 MIT 授權，要保留。兩個圖片 `<img>`（`#element-image`、`#bohr-image`）**不可加 `loading="lazy"`**：它們在 `display:none` 容器裡，瀏覽器不會載入，而程式要等 `onload` 才顯示容器，會死結並一律「載入超時」（上游原本就有此 bug）。61 號鉕的實物圖上游已 404，手動找的替代圖授權不明，所以 `elements.json` 的 61 號 `image` 設為 `null`（UI 會停用「載入實物圖片」按鈕）；找到授權明確的圖才補回（放 `public/img/real/061-pm.<ext>` 並填 `image` 與正確的 `attribution`）。
 - **`fx/` 的服務與快取**：流程同 `stock/`（Tailwind 預建、Font Awesome 放 `vendor/`、Google 字型執行期快取）；匯率 API（`open.er-api.com`）不快取。來源的 Lucide 未被使用，已從來源移除。深淺色 key 是 `tw_bot_rate_theme`（舊的通用 `theme` 只讀不寫）。
 - **公開 repo 不放測試資料**：`route/` 只放程式與圖示，測試用的清單不進版控。
-- **`gta6/tiles/` 是靜態資源，不是 sync 產生的**：取自 [rolux/gtadb.org](https://github.com/rolux/gtadb.org) 的 `maps/tiles/6/day` 0～4 級（CC BY 4.0，授權檔在 `tiles/LICENSE-DATA`）。`sw.js` 看過才存進獨立的 `gta6-tiles-v1` 快取，圖磚內容換了要改這個名稱。
+- **`gta6/` 已不是 PWA，但 `gta6/tiles/` 不能刪**：GTA 6 攻略搬到 Google Apps Script 版（原始碼在 `../bj-tools/gta6-gas/`），地圖仍讀這裡的圖磚。圖磚取自 [rolux/gtadb.org](https://github.com/rolux/gtadb.org) 的 `maps/tiles/6/day` 0～4 級（CC BY 4.0，授權檔在 `tiles/LICENSE-DATA`）。`gta6/sw.js` 是給裝過舊版的裝置清快取、解除註冊用的。
 - 所有路徑都用相對路徑，因為 Pages 網址帶 repo 名稱與子資料夾路徑。
 - 資料存在各瀏覽器 `localStorage`，依網域（不含路徑）區分：改 repo 名稱或搬子資料夾時網域不變、桌面瀏覽器資料還在，但已安裝到主畫面的圖示會因路徑變了而失效，要重新安裝；iOS 主畫面 app 的資料與 Safari 分頁分開，搬家前先匯出備份。

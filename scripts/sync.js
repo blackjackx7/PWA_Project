@@ -13,18 +13,7 @@ const { execFileSync } = require('child_process');
 const repoRoot = path.join(__dirname, '..');
 // tailwind: 來源用 Tailwind CDN 才需要預先建置；otherwise 不碰 Tailwind
 // vendor: 把來源裡的 CDN 連結換成放在子資料夾 vendor/ 的檔案（離線也要能開）
-// extra: 與來源 HTML 同資料夾、要一起複製過來的檔案
 const APPS = {
-  gta6: {
-    src: path.join('..', 'bj-tools', 'gta6', 'index.html'),
-    tailwind: false,
-    title: 'GTA6 攻略',
-    theme: '#0f111a',
-    cdn: [
-      ['Leaflet CDN', /https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/leaflet\/[\d.]+\/leaflet\.min\.js/, 'vendor/leaflet.min.js']
-    ],
-    extra: ['data.js']
-  },
   stock: {
     src: path.join('..', 'bj-tools', '台灣股票.html'),
     tailwind: true,
@@ -99,8 +88,6 @@ mustReplace('</title>', /<\/title>/, `</title>${pwaHead}`);
 mustReplace('</body>', /<\/body>/, '  <script src="pwa-init.js"></script>\n</body>');
 
 fs.writeFileSync(path.join(root, 'index.html'), html);
-const extra = app.extra || [];
-for (const f of extra) fs.copyFileSync(path.join(path.dirname(src), f), path.join(root, f));
 
 // 4. 建 Tailwind CSS（只有用 Tailwind 的應用）
 if (app.tailwind) {
@@ -110,7 +97,7 @@ if (app.tailwind) {
 
 // 5. 以內容雜湊更新 sw.js 的 BUILD
 const hash = crypto.createHash('sha1');
-for (const f of ['index.html', 'tailwind.css', 'pwa-init.js', 'manifest.webmanifest', ...extra]) {
+for (const f of ['index.html', 'tailwind.css', 'pwa-init.js', 'manifest.webmanifest']) {
   if (fs.existsSync(path.join(root, f))) hash.update(fs.readFileSync(path.join(root, f)));
 }
 const build = hash.digest('hex').slice(0, 10);
